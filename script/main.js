@@ -15,6 +15,7 @@ function applyTheme(mode) {
   root.style.setProperty("--accent", c.accent || "#15a1ed");
 
   const theme = c[mode] || c.dark || {};
+  root.dataset.theme = mode;
   root.style.setProperty("--bg", theme.background || "#1a1a2e");
   root.style.setProperty("--text", theme.text || "#ffffff");
 
@@ -61,9 +62,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   const types = [...new Set(CONFIG.sections.map((s) => s.type))];
 
   // Dynamically load component scripts
+  const cacheBust = Date.now();
   for (const type of types) {
     try {
-      await loadScript(`./script/components/${type}.js`);
+      await loadScript(`./script/components/${type}.js?v=${cacheBust}`);
     } catch (e) {
       console.warn(e.message);
     }

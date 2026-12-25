@@ -8,6 +8,9 @@
  *   "greeting"      → Opening greeting with recipient's name
  *   "announcement"  → Birthday announcement text
  *   "chatbox"       → Chat message with typing animation
+ *   "aiprompt"      → AI prompt card with token-by-token streaming note
+ *   "certificate"   → Interactive 3D wax-sealed envelope & burnt parchment letter
+ *   "chapter"       → Minimal cinematic progress & chapter transition card
  *   "ideas"         → Sequential text reveals, one by one
  *   "quote"         → Styled quote card with optional author
  *   "countdown"     → Animated 3-2-1 countdown
@@ -27,8 +30,8 @@
 
 const CONFIG = {
   // ── Recipient Info ────────────────────────────────────────────
-  name: "Irene",
-  photo: "./img/irene.jpg",       // Place your photo in the img/ folder
+  name: "Debs",
+  photo: "./img/debs.mp4",        // Place your photo or video in the img/ folder
   music: "./music/hbd.mpeg",      // Place your music in the music/ folder
 
   // ── Theme Colors ──────────────────────────────────────────────
@@ -53,6 +56,15 @@ const CONFIG = {
   // ── Sections ──────────────────────────────────────────────────
   // Add, remove, duplicate, or reorder as you wish!
   sections: [
+    {
+      type: "chapter",
+      step: 1,
+      total: 3,
+      from: 0,
+      to: 33,
+      text: "made a little something for you, Debs...",
+      highlight: "Debs...",
+    },
     {
       type: "greeting",
       title: "Hi",
@@ -85,9 +97,42 @@ const CONFIG = {
       bigLetters: "SO",
     },
     {
-      type: "quote",
-      text: "The more you praise and celebrate your life, the more there is in life to celebrate.",
-      author: "Oprah Winfrey",
+      type: "aiprompt",
+      badge: "BirthdayGPT",
+      modelTag: "model: best-year-vNext",
+      prompt: "Write a birthday note for Debs",
+      paragraphs: [
+        "Happy birthday, Debs.",
+        "I know I’m not always the easiest person to read, and I know it’s not always obvious how much you mean to me because I have a hard time showing it. Sometimes I hold back when I should just be open, and I never want that to make you doubt where you stand with me.",
+        "So today, I just want to say it plainly: I love you so much. Being with you makes everything lighter, and I’m genuinely grateful for your patience, your energy, and just the fact that you’re in my life. Even when I’m quiet or don’t find the right words in the moment, please know it’s always there and it’s real.",
+        "I hope today gives you even a fraction of the happiness you bring me.",
+      ],
+      footerLeft: "✓ 0 bugs · 100% heartfelt",
+      footerRight: "tokens/s: ∞",
+      holdDuration: 8,
+    },
+    {
+      type: "certificate",
+      monogram: "D",
+      kicker: "★ Office of Very Important Birthdays ★",
+      heading: "Certificate of Awesomeness",
+      salutation: "Dearest Debs,",
+      body: "I regret to inform you that you are officially a year older, and I am still completely obsessed with you. You have somehow managed to survive my sense of humor, my random obsessions, and whatever else I put you through, which legally entitles you to at least one really good birthday. You’re genuinely the coolest, prettiest, funniest person I know even if I refuse to let that go to your head.",
+      signatureTitle: "Chief Birthday Officer",
+      stampTop: "ROYAL SEAL",
+      stampMain: "APPROVED",
+      stampBottom: "FOREVER",
+      hintText: "Click the crimson wax seal to break & open",
+      continueText: "Continue →",
+    },
+    {
+      type: "chapter",
+      step: 2,
+      total: 3,
+      from: 33,
+      to: 75,
+      text: "almost there — grand finale time",
+      highlight: "finale",
     },
     {
       type: "stars",
@@ -100,7 +145,7 @@ const CONFIG = {
     {
       type: "profile",
       wishTitle: "Happy Birthday!",
-      wishText: "May the js.prototypes always be with you! ;)",
+      wishText: 'ily <span class="wish-smile">:)</span>',
     },
     {
       type: "fireworks",
@@ -109,6 +154,15 @@ const CONFIG = {
     {
       type: "confetti",
       count: 9,
+    },
+    {
+      type: "chapter",
+      step: 3,
+      total: 3,
+      from: 75,
+      to: 100,
+      text: "100% complete — happy birthday, Debs ❤️",
+      highlight: "Debs",
     },
     {
       type: "closing",
